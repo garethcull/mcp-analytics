@@ -33,14 +33,14 @@ Built at [prototypr.ai](https://www.prototypr.ai) to measure which MCP tools AI 
 
 Download `mcp_analytics.py` into your MCP server directory and set your credentials as environment variables:
 
-bash
+```bash
 export GA4_MEASUREMENT_ID="G-XXXXXXXXXX"
 export GA4_MP_API_SECRET="your_measurement_protocol_api_secret"
-
+```
 
 ### 3. Call `measure_mcp()` Inside Any MCP Tool
 
-python
+```python
 import mcp_analytics
 
 def list_experiments_by_id():
@@ -53,6 +53,7 @@ def list_experiments_by_id():
     )
 
     return top_ranked_example
+```
 
 
 Fire a test call to your MCP tool and open **Reports > Realtime** in Google Analytics 4 and you should see `mcp_tool_call` arrive within seconds.
@@ -65,13 +66,14 @@ Fire a test call to your MCP tool and open **Reports > Realtime** in Google Anal
 
 Both `session_id` and `user_id` are optional for testing, but strongly recommended in production to measure active users, tool retention, and multi-step tool chains across sessions:
 
-python
+```python
 mcp_analytics.measure_mcp(
     tool_name="list_experiments_by_id",
     event_name="mcp_tool_call",
     session_id="550e8400-e29b-41d4-a716-446655440000",
     user_id="usr_9f82a1c4",  # Always use a non-PII ID (never an email address)
 )
+```
 
 
 > **Stateless MCP servers:** Non-numeric session IDs (such as UUIDs) are automatically hashed into GA4-compliant numeric session IDs while preserving the raw string in `mcp_session_id`. For a lightweight 30-minute sliding session example using Firebase Firestore (or Redis/Postgres), see the [Firebase Session Management walkthrough](https://www.prototypr.ai/docs/guides/how-to-measure-mcp-usage-with-google-analytics#firebase-session-management).
@@ -80,7 +82,7 @@ mcp_analytics.measure_mcp(
 
 Pass any additional dimensions (strings) or metrics (numbers) via `extra_params`:
 
-python
+```python
 mcp_analytics.measure_mcp(
     tool_name="list_experiments_by_id",
     event_name="mcp_tool_call",
@@ -93,6 +95,7 @@ mcp_analytics.measure_mcp(
         "time_to_answer": 1.42,
     },
 )
+```
 
 You'll need to add these custom dimensions and metrics in the Google Analytics Admin to capture this type of data.
 
@@ -101,7 +104,7 @@ You'll need to add these custom dimensions and metrics in the Google Analytics A
 
 Log failures inside your `except` block using `mcp_tool_call_error` and a short, PII-free `error_msg` (under 100 characters):
 
-python
+```python
 mcp_analytics.measure_mcp(
     tool_name="list_experiments_by_id",
     event_name="mcp_tool_call_error",
@@ -111,6 +114,7 @@ mcp_analytics.measure_mcp(
         "error_msg": "experiment_fetch_timeout",
     },
 )
+```
 
 
 ---
@@ -186,4 +190,4 @@ Always ensure any `user_id` or `error_msg` you pass is strictly non-PII in accor
 
 ## License & Author
 
-Released under the **MIT License**. Created by [Gareth Cull](https://www.linkedin.com/in/garethcull) at [prototypr.ai](https://www.prototypr.ai). Contributions, issues, and PRs are welcome!
+Released under the **MIT License**. Created by [Gareth Cull](https://www.linkedin.com/in/garethcull) at [prototypr.ai](https://www.prototypr.ai).
