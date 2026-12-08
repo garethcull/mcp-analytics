@@ -1,5 +1,5 @@
 
-# MCP Analytics for Google Analytics 4
+# MCP Analytics
 
 Lightweight, privacy-focused, server-side analytics for measuring **Model Context Protocol (MCP)** server usage, powered by the **Google Analytics 4 Measurement Protocol** and a single zero-dependency Python file.
 
